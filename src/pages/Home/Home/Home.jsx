@@ -1,4 +1,4 @@
-import useTitle from "../../../Hook/useTitle";
+import useTitle from "../../../hooks/useTitle";
 import { Carousel2 } from "../Slider/Carousel2";
 import Facilities from "../Facilities/Facilities";
 import Category from "../Category/Category";

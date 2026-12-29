@@ -1,81 +1,129 @@
-import { useContext, useState } from 'react';
-import { useLoaderData } from 'react-router-dom';
-import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
-import 'react-tabs/style/react-tabs.css';
-import { AuthContext } from '../../../Providers/AuthProvider';
-import { Fade } from 'react-awesome-reveal';
-import Card9 from './Card9';
+import { useMemo, useState } from "react";
+import { useLoaderData } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ChevronDown, PackageOpen } from "lucide-react";
+import { useToys } from "../../../hooks/useToys";
+import Card9 from "./Card9";
 
-const Category = () => {
-  const toys = useLoaderData();
-  const { user } = useContext(AuthContext);
-  const [activeCategory, setActiveCategory] = useState('');
-  const [displayedToys, setDisplayedToys] = useState(6);
+export default function Category() {
+  const loaderToys = useLoaderData();
+  const { data: queryToys, isLoading } = useToys();
+  const toys = useMemo(() => {
+    const list = queryToys ?? loaderToys ?? [];
+    return Array.isArray(list) ? list : [];
+  }, [queryToys, loaderToys]);
 
-  const categories = ['All', ...new Set(toys.map((toy) => toy.category))];
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [displayedCount, setDisplayedCount] = useState(6);
 
-  const handleTabSelect = (index) => {
-    setActiveCategory(categories[index]);
-    setDisplayedToys(6);
-  };
+  const categories = useMemo(() => {
+    const unique = new Set(toys.map((toy) => toy.category).filter(Boolean));
+    return ["All", ...Array.from(unique)];
+  }, [toys]);
 
-  const handleViewMore = () => {
-    setDisplayedToys((prevDisplayedToys) => prevDisplayedToys + 6);
+  const filteredToys = useMemo(() => {
+    if (activeCategory === "All") return toys;
+    return toys.filter((toy) => toy.category === activeCategory);
+  }, [toys, activeCategory]);
+
+  const visibleToys = filteredToys.slice(0, displayedCount);
+  const remaining = filteredToys.length - visibleToys.length;
+
+  const handleSelectCategory = (category) => {
+    setActiveCategory(category);
+    setDisplayedCount(6);
   };
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-      <Fade direction='up' triggerOnce>
-        <div className="text-center pt-12">
-          <h2 className="text-3xl font-extrabold text-gray-900 mb-4">Categories</h2>
-          <p className="text-lg text-gray-600 pb-4">Browse through different toy categories.</p>
+    <section id="categories" className="container-page">
+      <div className="mx-auto max-w-2xl text-center">
+        <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          Curated Catalog
+        </span>
+        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          Shop by Category
+        </h2>
+        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400 sm:text-base">
+          Browse educational favorites across engineering, logic, language, and creative play.
+        </p>
+      </div>
+
+      {/* Animated Pill Tabs */}
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+        {categories.map((category) => {
+          const isActive = activeCategory === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => handleSelectCategory(category)}
+              className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                isActive
+                  ? "text-white"
+                  : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500/40 dark:hover:text-indigo-400"
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="category-active-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 shadow-md shadow-indigo-500/25"
+                />
+              )}
+              <span className="relative z-10">{category}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Loading Skeletons */}
+      {isLoading && toys.length === 0 ? (
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="card-surface overflow-hidden p-0">
+              <div className="skeleton aspect-[4/3] w-full rounded-none" />
+              <div className="space-y-3 p-5">
+                <div className="skeleton h-5 w-2/3" />
+                <div className="skeleton h-4 w-1/3" />
+                <div className="skeleton h-10 w-full rounded-xl" />
+              </div>
+            </div>
+          ))}
         </div>
-      </Fade>
+      ) : visibleToys.length === 0 ? (
+        <div className="card-surface mt-10 flex flex-col items-center justify-center py-16 text-center">
+          <PackageOpen className="mb-3 h-10 w-10 text-slate-400" />
+          <p className="font-semibold text-slate-800 dark:text-slate-200">
+            No toys found in this category
+          </p>
+        </div>
+      ) : (
+        <motion.div
+          key={activeCategory}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {visibleToys.map((toy) => (
+            <Card9 key={toy._id || toy.name} toy={toy} />
+          ))}
+        </motion.div>
+      )}
 
-      <Tabs onSelect={handleTabSelect}>
-
-        <Fade direction='right' triggerOnce>
-          <TabList className="flex flex-wrap justify-center">
-
-            {categories.map((category) => (
-              <Tab
-                key={category}
-                className="px-4 py-2 mb-3 sm:mt-12 sm:mb-6 font-semibold mr-2 rounded-md cursor-pointer"
-                selectedClassName="bg-[#ff6e13]  text-white"
-              >
-                {category}
-              </Tab>
-            ))}
-          </TabList>
-        </Fade>
-        {categories.map((category) => (
-          <TabPanel key={category}>
-            <Fade direction='left' triggerOnce>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {toys
-                  .filter((toy) => category === 'All' || toy.category === category)
-                  .slice(0, displayedToys)
-                  .map((toy) => (
-                    <Card9 toy={toy}></Card9>
-                  ))}
-              </div>
-            </Fade>
-
-            {toys.length > displayedToys && (
-              <div className="text-center mt-4">
-                <button
-                  className="bg-[#ff6e13] hover:bg-indigo-500 text-white px-4 py-2 rounded-md font-bold"
-                  onClick={handleViewMore}
-                >
-                  See More
-                </button>
-              </div>
-            )}
-          </TabPanel>
-        ))}
-      </Tabs>
-    </div>
+      {/* Accurate Remaining Count Button */}
+      {remaining > 0 && (
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            onClick={() => setDisplayedCount((prev) => prev + 6)}
+            className="btn-subtle px-6 py-3"
+          >
+            Show More ({remaining} left)
+            <ChevronDown className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+    </section>
   );
-};
-
-export default Category;
+}

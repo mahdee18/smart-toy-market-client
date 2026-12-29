@@ -1,639 +1,99 @@
-import React from 'react';
-import { Fade } from 'react-awesome-reveal';
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-const Discount = () => {
-    return (
-        <>
-            <section className="overflow-hidden pt-20 pb-12 lg:pt-[120px] lg:pb-[90px] bg-white dark:bg-dark mx-5">
-                <div className="container mx-auto">
-                    <div className="flex flex-wrap items-center justify-between -mx-4">
-                            <div className="w-full px-4 lg:w-6/12">
-                                <div className="flex items-center -mx-3 sm:-mx-4">
-                                    <div className="w-full px-3 sm:px-4 xl:w-1/2">
-                                        <div className="py-3 sm:py-4">
-                                            <img
-                                                src="https://th.bing.com/th/id/OIP.0mozqvFBv8W-ODUNRb4o_wHaGj?rs=1&pid=ImgDetMain"
-                                                alt=""
-                                                className="w-full rounded-2xl"
-                                            />
-                                        </div>
-                                        <div className="py-3 sm:py-4">
-                                            <img
-                                                src="https://th.bing.com/th/id/R.56482918f9a734c3f82780fbee71c8ae?rik=uMcrvROBo%2bSi5g&pid=ImgRaw&r=0"
-                                                alt=""
-                                                className="w-full rounded-2xl"
-                                            />
-                                        </div>
-                                    </div>
-                                    <div className="w-full px-3 sm:px-4 xl:w-1/2">
-                                        <div className="relative z-10 my-4">
-                                            <img
-                                                src="https://toysferry.com/wp-content/uploads/2017/05/kid-right.png"
-                                                alt=""
-                                                className="w-full rounded-2xl"
-                                            />
-                                            <span className="absolute -right-7 -bottom-7 z-[-1]">
-                                                <svg
-                                                    width={134}
-                                                    height={106}
-                                                    viewBox="0 0 134 106"
-                                                    fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                >
-                                                    <circle
-                                                        cx="1.66667"
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 1.66667 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="16.3333"
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 16.3333 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={31}
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 31 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="45.6667"
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 45.6667 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="60.3334"
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 60.3334 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="88.6667"
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 88.6667 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="117.667"
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 117.667 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="74.6667"
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 74.6667 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={103}
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 103 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={132}
-                                                        cy={104}
-                                                        r="1.66667"
-                                                        transform="rotate(-90 132 104)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="1.66667"
-                                                        cy="89.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 1.66667 89.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="16.3333"
-                                                        cy="89.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 16.3333 89.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={31}
-                                                        cy="89.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 31 89.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="45.6667"
-                                                        cy="89.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 45.6667 89.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="60.3333"
-                                                        cy="89.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 60.3333 89.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="88.6667"
-                                                        cy="89.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 88.6667 89.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="117.667"
-                                                        cy="89.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 117.667 89.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="74.6667"
-                                                        cy="89.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 74.6667 89.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={103}
-                                                        cy="89.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 103 89.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={132}
-                                                        cy="89.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 132 89.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="1.66667"
-                                                        cy="74.6673"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 1.66667 74.6673)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="1.66667"
-                                                        cy="31.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 1.66667 31.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="16.3333"
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 16.3333 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="16.3333"
-                                                        cy="31.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 16.3333 31.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={31}
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 31 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={31}
-                                                        cy="31.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 31 31.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="45.6667"
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 45.6667 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="45.6667"
-                                                        cy="31.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 45.6667 31.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="60.3333"
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 60.3333 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="60.3333"
-                                                        cy="30.9998"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 60.3333 30.9998)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="88.6667"
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 88.6667 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="88.6667"
-                                                        cy="30.9998"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 88.6667 30.9998)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="117.667"
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 117.667 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="117.667"
-                                                        cy="30.9998"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 117.667 30.9998)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="74.6667"
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 74.6667 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="74.6667"
-                                                        cy="30.9998"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 74.6667 30.9998)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={103}
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 103 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={103}
-                                                        cy="30.9998"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 103 30.9998)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={132}
-                                                        cy="74.6668"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 132 74.6668)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={132}
-                                                        cy="30.9998"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 132 30.9998)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="1.66667"
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 1.66667 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="1.66667"
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 1.66667 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="16.3333"
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 16.3333 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="16.3333"
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 16.3333 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={31}
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 31 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={31}
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 31 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="45.6667"
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 45.6667 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="45.6667"
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 45.6667 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="60.3333"
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 60.3333 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="60.3333"
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 60.3333 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="88.6667"
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 88.6667 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="88.6667"
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 88.6667 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="117.667"
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 117.667 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="117.667"
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 117.667 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="74.6667"
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 74.6667 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="74.6667"
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 74.6667 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={103}
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 103 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={103}
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 103 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={132}
-                                                        cy="60.0003"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 132 60.0003)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={132}
-                                                        cy="16.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 132 16.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="1.66667"
-                                                        cy="45.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 1.66667 45.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="1.66667"
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 1.66667 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="16.3333"
-                                                        cy="45.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 16.3333 45.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="16.3333"
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 16.3333 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={31}
-                                                        cy="45.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 31 45.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={31}
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 31 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="45.6667"
-                                                        cy="45.3333"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 45.6667 45.3333)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="45.6667"
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 45.6667 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="60.3333"
-                                                        cy="45.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 60.3333 45.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="60.3333"
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 60.3333 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="88.6667"
-                                                        cy="45.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 88.6667 45.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="88.6667"
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 88.6667 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="117.667"
-                                                        cy="45.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 117.667 45.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="117.667"
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 117.667 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="74.6667"
-                                                        cy="45.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 74.6667 45.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx="74.6667"
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 74.6667 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={103}
-                                                        cy="45.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 103 45.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={103}
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 103 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={132}
-                                                        cy="45.3338"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 132 45.3338)"
-                                                        fill="#3056D3"
-                                                    />
-                                                    <circle
-                                                        cx={132}
-                                                        cy="1.66683"
-                                                        r="1.66667"
-                                                        transform="rotate(-90 132 1.66683)"
-                                                        fill="#3056D3"
-                                                    />
-                                                </svg>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="w-full px-4 lg:w-1/2 xl:w-5/12">
-                                <div className="mt-10 lg:mt-0">
-                                    <span className="block mb-4 text-xl font-semibold text-[#ff6e13]">
-                                        Why Choose Us
-                                    </span>
-                                    <h2 className="mb-5 text-3xl font-extrabold text-dark dark:text-white sm:text-[40px]/[48px]">
-                                        We help you take care of the kids
-                                    </h2>
-                                    <p className="mb-5 text-base text-body-color dark:text-dark-6">
-                                        only do we offer an enchanting array of toys, but we are also deeply committed to ensuring the utmost safety for your children as they play, learn, and immerse themselves in pure joy! Not only do we offer an enchanting array of toys,
-                                    </p>
-                                    <p className="mb-8 text-base text-body-color dark:text-dark-6">
-                                        but we are also deeply committed to ensuring the utmost safety for your children as they play, learn, and immerse themselves in pure joy! Dive into a world of endless possibilities with our meticulously curated selection, dedicated to sparking their imagination and nurturing their well-being.
-                                    </p>
-                                    <a
-                                        href="/allToys"
-                                        className="inline-flex items-center justify-center py-3 text-base font-medium text-center text-white border border-transparent rounded-md px-7 bg-[#ff6e13] hover:bg-opacity-90"
-                                    >
-                                        Get Started
-                                    </a>
-                                </div>
-                            </div>
+const HIGHLIGHTS = [
+  "Non-toxic, safety-certified materials verified for every age group",
+  "Curated by educators to spark engineering, math & creative skills",
+  "Transparent ratings, seller profiles, and responsive customer support",
+];
 
-                    </div>
-                </div>
-            </section>
-        </>
-    );
-};
+export default function Discount() {
+  return (
+    <section className="container-page">
+      <div className="grid items-center gap-12 lg:grid-cols-12">
+        {/* Balanced Image Collage */}
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="relative grid grid-cols-2 items-center gap-4 lg:col-span-6"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-6 -right-4 -z-10 h-32 w-32 bg-[radial-gradient(#6366f1_1.5px,transparent_1.5px)] [background-size:14px_14px] opacity-40"
+          />
 
-export default Discount;
+          <div className="space-y-4">
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900">
+              <img
+                src="https://images.unsplash.com/photo-1509676525236-7baa68632153?auto=format&fit=crop&w=900&q=85"
+                alt="Toddler solving wooden puzzle on floor"
+                loading="lazy"
+                className="aspect-square w-full object-cover object-center transition duration-500 hover:scale-105"
+              />
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900">
+              <img
+                src="https://images.unsplash.com/photo-1484820540004-14229fe36ca4?auto=format&fit=crop&w=900&q=85"
+                alt="Child stacking colorful educational blocks"
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover object-top transition duration-500 hover:scale-105"
+              />
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900">
+            <img
+              src="https://images.unsplash.com/photo-1557452765-5b57d100c1dc?auto=format&fit=crop&w=900&q=85"
+              alt="Happy young child playing safely with educational toys"
+              loading="lazy"
+              className="aspect-[3/4] w-full object-cover object-top transition duration-500 hover:scale-105"
+            />
+          </div>
+        </motion.div>
+
+        {/* Copy Column */}
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="lg:col-span-6"
+        >
+          <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+            Why Choose Us
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            Built for joyful play and complete peace of mind
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+            We go beyond offering an enchanting catalog of smart toys. Every item on our
+            marketplace is selected with durability, child safety, and real educational value
+            at the center—helping kids learn naturally while they play.
+          </p>
+
+          <ul className="mt-6 space-y-3">
+            {HIGHLIGHTS.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"
+              >
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8">
+            <Link to="/alltoys" className="btn-gradient px-6 py-3">
+              Start Exploring
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

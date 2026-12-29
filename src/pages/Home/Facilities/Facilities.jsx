@@ -1,40 +1,60 @@
-import React from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-AOS.init();
+import { motion } from "framer-motion";
+import { Headphones, Layers, ShoppingBag, Truck } from "lucide-react";
 
-const Facilities = () => {
-    return (
-        <div className='my-16 px-6 md:px-14'>
-            <div data-aos="zoom-in" className='text-center mb-6'>
-                <h2 className="text-3xl font-extrabold text-gray-900 mb-4">Our Facilities</h2>
-                <p className="text-lg text-gray-600">We enhance your child's joy with top-tier playthings!</p>
+const FACILITIES = [
+  {
+    icon: Layers,
+    title: "Curated Selection",
+    desc: "Hand-picked STEM, robotics, math & language kits across every age group.",
+    tint: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Seamless Storefront",
+    desc: "Instant search, transparent seller info, and smooth checkout flows.",
+    tint: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400",
+  },
+  {
+    icon: Truck,
+    title: "Fast Delivery",
+    desc: "Carefully packaged orders shipped quickly with full tracking updates.",
+    tint: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
+  },
+  {
+    icon: Headphones,
+    title: "Dedicated Support",
+    desc: "Real toy advisors ready to help you pick the right gift anytime.",
+    tint: "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
+  },
+];
+
+export default function Facilities() {
+  return (
+    <section className="container-page">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {FACILITIES.map(({ icon: Icon, title, desc, tint }, idx) => (
+          <motion.div
+            key={title}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.35, delay: idx * 0.06 }}
+            className="card-surface group p-6 hover:-translate-y-1 hover:border-indigo-200 dark:hover:border-indigo-500/40"
+          >
+            <div
+              className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${tint}`}
+            >
+              <Icon className="h-6 w-6" />
             </div>
-            <div className='grid md:grid-cols-4 gap-4'>
-                <div data-aos="zoom-in" className='text-center p-10 rounded shadow-xl space-y-3'>
-                    <img className='mx-auto' src='https://cdn1.iconfinder.com/data/icons/big-data-orchid-vol-1/256/Feature_Selection-256.png' alt="" />
-                    <h1 className='text-2xl font-bold'>Big Selection</h1>
-                    <p>The widest toy range.</p>
-                </div>
-                <div data-aos="zoom-in" className='text-center p-10 rounded shadow-xl space-y-3'>
-                    <img className='mx-auto' src='https://th.bing.com/th/id/OIP.liNbEXd5vYq05eSVWfGqpwHaHa?rs=1&pid=ImgDetMain' alt="" />
-                    <h1 className='text-2xl font-bold'>Online Store</h1>
-                    <p>Easiest online shopping.</p>
-                </div>                    
-
-                <div data-aos="zoom-in" className='text-center p-10 rounded shadow-xl space-y-3'>
-                    <img className='mx-auto' src='https://th.bing.com/th/id/OIP.LVWEW_dDEj6rr_Fj3DxnTwHaHa?rs=1&pid=ImgDetMain' alt="" />
-                    <h1 className='text-2xl font-bold'>Delivery</h1>
-                    <p>Fast and easy delivery.</p>
-                </div>
-                <div data-aos="zoom-in" className='text-center p-10 rounded shadow-xl space-y-3'>
-                    <img className='mx-auto' src='https://th.bing.com/th/id/OIP.GOMfpYXn7tz31xp25z96XQAAAA?rs=1&pid=ImgDetMain' alt="" />
-                    <h1 className='text-2xl font-bold'>Support</h1>
-                    <p>Call our awesome team.</p>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-export default Facilities;
+            <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              {title}
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+              {desc}
+            </p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}

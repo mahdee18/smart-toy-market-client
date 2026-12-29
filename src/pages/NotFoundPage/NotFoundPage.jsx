@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Compass, Home } from "lucide-react";
-import useTitle from "../../Hook/useTitle";
+import useTitle from "../../hooks/useTitle";
 
 export default function NotFoundPage() {
   useTitle("404 — Page Not Found | Smart Toy Market");

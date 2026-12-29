@@ -52,7 +52,7 @@ export function useInvalidateToys() {
 export function useDeleteToy() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id) => apiFetch(`/alltoys/${id}`, { method: "DELETE" }),
+    mutationFn: (id) => apiFetch(`/mytoys/${id}`, { method: "DELETE" }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: toyKeys.all });
     },

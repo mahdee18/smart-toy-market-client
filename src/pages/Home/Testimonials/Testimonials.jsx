@@ -1,144 +1,107 @@
-import React from 'react';
-import { Fade } from 'react-awesome-reveal';
+import { motion } from "framer-motion";
+import { Quote, Star } from "lucide-react";
 
-const Testimonials = () => {
-    return (
-        <div className="bg-gray-100 mt-10">
-            <div className="container mx-auto py-12 px-4">
-                <div className="max-w-6xl mx-auto">
-                    <h2 className="text-3xl font-bold text-gray-800 mb-6">Testimonials</h2>
-                    <div className="flex flex-wrap -mx-3">
-                        <div className="px-3 md:w-1/3">
-                            <Fade direction='left' triggerOnce>
-                                <div className="w-full mx-auto rounded-lg bg-white border border-gray-200 p-5 text-gray-800 font-light mb-6">
-                                    <div className="w-full flex mb-4 items-center">
-                                        <div className="overflow-hidden rounded-full w-10 h-10 bg-gray-50 border border-gray-200">
-                                            <img src="https://i.pravatar.cc/100?img=1" alt="" />
-                                        </div>
-                                        <div className="flex-grow pl-3">
-                                            <h6 className="font-bold text-sm uppercase text-gray-600">John Doe</h6>
-                                        </div>
-                                    </div>
-                                    <div className="w-full h-[80px]">
-                                        <p className="text-sm leading-tight">
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 mr-1">"</span>
-                                            Unlocking language skills! These toys are a fantastic resource for language learning. My kids are excited about words and languages, thanks to these engaging toys.
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 ml-1">"</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </Fade>
+const REVIEWS = [
+  {
+    name: "John Doe",
+    role: "Parent • Language Kits",
+    avatar: "https://i.pravatar.cc/100?img=1",
+    quote:
+      "Unlocking language skills! These toys are a fantastic resource for language learning. My kids are genuinely excited about words and reading.",
+  },
+  {
+    name: "Mike Johnson",
+    role: "Educator • Math Toys",
+    avatar: "https://i.pravatar.cc/100?img=3",
+    quote:
+      "Educational play at its best. These math toys are a game-changer—my child not only learned faster but loved every moment of the process.",
+  },
+  {
+    name: "Nevada Herbertson",
+    role: "Parent • Engineering",
+    avatar: "https://i.pravatar.cc/100?img=5",
+    quote:
+      "Engineer in the making! These kits ignited my child's creativity and problem-solving. A rare blend of durable quality and real fun.",
+  },
+  {
+    name: "Jane Smith",
+    role: "STEM Coach",
+    avatar: "https://i.pravatar.cc/100?img=2",
+    quote:
+      "Future innovator alert! The engineering toys captivated my students' interest in science and technology. Exceptional variety and craftsmanship.",
+  },
+  {
+    name: "Emily Thompson",
+    role: "Parent • Early Play",
+    avatar: "https://i.pravatar.cc/100?img=4",
+    quote:
+      "Language made fun! These toys transformed daily learning into a playful routine. My kids eagerly reach for them after school.",
+  },
+  {
+    name: "Alexandra Johnson",
+    role: "Parent • Math Magic",
+    avatar: "https://i.pravatar.cc/100?img=6",
+    quote:
+      "My child's confidence in math has soared. The hands-on design makes abstract concepts click effortlessly.",
+  },
+];
 
-                            <Fade direction='up' triggerOnce>
-                                <div className="w-full mx-auto rounded-lg bg-white border border-gray-200 p-5 text-gray-800 font-light mb-6">
-                                    <div className="w-full flex mb-4 items-center">
-                                        <div className="overflow-hidden rounded-full w-10 h-10 bg-gray-50 border border-gray-200">
-                                            <img src="https://i.pravatar.cc/100?img=2" alt="" />
-                                        </div>
-                                        <div className="flex-grow pl-3">
-                                            <h6 className="font-bold text-sm uppercase text-gray-600">Jane Smith</h6>
-                                        </div>
-                                    </div>
-                                    <div className="w-full h-[80px]">
-                                        <p className="text-sm leading-tight">
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 mr-1">"</span>
-                                            Future innovator alert! These engineering toys captivated my child's interest in science and technology. Exceptional variety and quality. A must-have for young minds.
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 ml-1">"</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </Fade>
+export default function Testimonials() {
+  return (
+    <section className="container-page">
+      <div className="mx-auto max-w-2xl text-center">
+        <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          Community Stories
+        </span>
+        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          Loved by parents & educators
+        </h2>
+        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400 sm:text-base">
+          Real feedback from families turning screen-free playtime into meaningful growth.
+        </p>
+      </div>
 
-                        </div>
-                        <div className="px-3 md:w-1/3">
-                            <Fade direction='down' triggerOnce>
-                                <div className="w-full mx-auto rounded-lg bg-white border border-gray-200 p-5 text-gray-800 font-light mb-6">
-                                    <div className="w-full flex mb-4 items-center">
-                                        <div className="overflow-hidden rounded-full w-10 h-10 bg-gray-50 border border-gray-200">
-                                            <img src="https://i.pravatar.cc/100?img=3" alt="" />
-                                        </div>
-                                        <div className="flex-grow pl-3">
-                                            <h6 className="font-bold text-sm uppercase text-gray-600">Mike Johnson</h6>
-                                        </div>
-                                    </div>
-                                    <div className="w-full h-[80px]">
-                                        <p className="text-sm leading-tight">
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 mr-1">"</span>
-                                            Educational play at its best! These math toys are a game-changer. My child not only learned but loved every moment of the process. Highly recommended!
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 ml-1">"</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </Fade>
-
-                            <Fade direction='up' triggerOnce>
-                                <div className="w-full mx-auto rounded-lg bg-white border border-gray-200 p-5 text-gray-800 font-light mb-6">
-                                    <div className="w-full flex mb-4 items-center">
-                                        <div className="overflow-hidden rounded-full w-10 h-10 bg-gray-50 border border-gray-200">
-                                            <img src="https://i.pravatar.cc/100?img=4" alt="" />
-                                        </div>
-                                        <div className="flex-grow pl-3">
-                                            <h6 className="font-bold text-sm uppercase text-gray-600">Emily Thompson</h6>
-                                        </div>
-                                    </div>
-                                    <div className="w-full h-[80px]">
-                                        <p className="text-sm leading-tight">
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 mr-1">"</span>
-                                            Language made fun! These toys transformed learning into a playful experience. My kids now eagerly explore languages with these engaging toys.
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 ml-1">"</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </Fade>
-
-                        </div>
-                        <div className="px-3 md:w-1/3">
-                            <Fade direction='down' triggerOnce>
-                                <div className="w-full mx-auto rounded-lg bg-white border border-gray-200 p-5 text-gray-800 font-light mb-6">
-                                    <div className="w-full flex mb-4 items-center">
-                                        <div className="overflow-hidden rounded-full w-10 h-10 bg-gray-50 border border-gray-200">
-                                            <img src="https://i.pravatar.cc/100?img=5" alt="" />
-                                        </div>
-                                        <div className="flex-grow pl-3">
-                                            <h6 className="font-bold text-sm uppercase text-gray-600">Nevada Herbertson</h6>
-                                        </div>
-                                    </div>
-                                    <div className="w-full h-[80px]">
-                                        <p className="text-sm leading-tight">
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 mr-1">"</span>
-                                            Engineer in the making! These toys ignited my child's creativity and problem-solving. A perfect blend of education and entertainment.
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 ml-1">"</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </Fade>
-
-                            <Fade direction='right' triggerOnce>
-                                <div className="w-full mx-auto rounded-lg bg-white border border-gray-200 p-5 text-gray-800 font-light mb-6">
-                                    <div className="w-full flex mb-4 items-center">
-                                        <div className="overflow-hidden rounded-full w-10 h-10 bg-gray-50 border border-gray-200">
-                                            <img src="https://i.pravatar.cc/100?img=6" alt="" />
-                                        </div>
-                                        <div className="flex-grow pl-3">
-                                            <h6 className="font-bold text-sm uppercase text-gray-600">Alexandra Johnson</h6>
-                                        </div>
-                                    </div>
-                                    <div className="w-full h-[80px]">
-                                        <p className="text-sm leading-tight">
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 mr-1">"</span>
-                                            Math magic! These toys turned learning into a joy. My child's confidence in math has soared, and they genuinely enjoy the process.
-                                            <span className="text-lg leading-none italic font-bold text-gray-400 ml-1">"</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </Fade>
-
-                        </div>
-                    </div>
+      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {REVIEWS.map((review, idx) => (
+          <motion.article
+            key={review.name}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: idx * 0.05 }}
+            className="card-surface flex h-full flex-col justify-between p-6"
+          >
+            <div>
+              <div className="mb-4 flex items-center justify-between">
+                <div className="flex items-center gap-0.5 text-amber-400">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
                 </div>
+                <Quote className="h-5 w-5 text-slate-300 dark:text-slate-700" />
+              </div>
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                “{review.quote}”
+              </p>
             </div>
-        </div>
-    );
-};
 
-export default Testimonials;
+            <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+              <img
+                src={review.avatar}
+                alt={review.name}
+                loading="lazy"
+                className="h-10 w-10 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-800"
+              />
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  {review.name}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{review.role}</p>
+              </div>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </section>
+  );
+}

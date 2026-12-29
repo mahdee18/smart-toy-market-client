@@ -1,205 +1,273 @@
-import React, { useContext, useState } from 'react';
-import { FcGoogle } from "react-icons/fc";
-import { Link } from 'react-router-dom';
-import { ToastContainer, toast } from 'react-toastify';
-import { AuthContext } from '../../Providers/AuthProvider';
-import { updateProfile } from 'firebase/auth';
-import "react-toastify/dist/ReactToastify.css";
-import useTitle from '../../Hook/useTitle';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  Eye,
+  EyeOff,
+  Image as ImageIcon,
+  Loader2,
+  Lock,
+  Mail,
+  Sparkles,
+  User,
+} from "lucide-react";
+import { toast } from "sonner";
+import { useAuth } from "../../Providers/AuthProvider";
+import useTitle from "../../hooks/useTitle";
 
-const Register = () => {
-    useTitle('Register')
-    const { createUser,googleSignIn } = useContext(AuthContext)
-    const [showPassword, setShowPassword] = useState(false);
+function GoogleIcon() {
+  return (
+    <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+      />
+    </svg>
+  );
+}
 
-    const handleSingUp = (event) => {
-        event.preventDefault()
-        const form = event.target;
-        const displayName = form.displayName.value;
-        const email = form.email.value;
-        const password = form.password.value;
-        const photoUrl = form.photoUrl.value;
-        // Password validation regex pattern
-        const passwordRegex = /^.{6,}$/;
+export default function Register() {
+  useTitle("Create Account — Smart Toy Market");
+  const { createUser, googleSignIn } = useAuth();
+  const navigate = useNavigate();
 
-        // Check for blank input fields
-        if (!displayName || !email || !password || !photoUrl) {
-            toast.error("A user cannot submit empty email and password fields");
-            return;
-        }
+  const [displayName, setDisplayName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-        if (!passwordRegex.test(password)) {
-            toast.error("The password is less than 6 characters");
-            return;
-        }
+  const strength =
+    (password.length >= 6 ? 1 : 0) +
+    (/[A-Z]/.test(password) ? 1 : 0) +
+    (/[0-9]/.test(password) ? 1 : 0) +
+    (/[^A-Za-z0-9]/.test(password) ? 1 : 0);
 
-        createUser(email, password, displayName, photoUrl)
-            .then((result) => {
-                // User created successfully, update profile
-                const loggedUser = result.user;
-                return updateProfile(loggedUser, {
-                    displayName: displayName,
-                    photoURL: photoUrl,
-                }).then(() => {
-                    console.log("Profile updated successfully");
-                    console.log(loggedUser);
-                    toast.success("User created successfully");
-                    form.reset();
-                });
-            })
-            .catch((error) => {
-                console.error("Error creating user:", error.message);
-                toast.error(error.message);
-            });
+  const strengthLabel = ["", "Weak", "Fair", "Good", "Strong"][strength];
+  const strengthColor = [
+    "bg-slate-200 dark:bg-slate-700",
+    "bg-rose-500",
+    "bg-amber-500",
+    "bg-sky-500",
+    "bg-emerald-500",
+  ][strength];
+
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+    if (!displayName.trim() || !email.trim() || !password) {
+      toast.error("Please fill in your name, email, and password.");
+      return;
+    }
+    if (password.length < 6) {
+      toast.error("Password must be at least 6 characters long.");
+      return;
     }
 
-    // Google Sign in with popup
-    const handleWithGoogleSingUp = () => {
-        googleSignIn()
-        .then((result)=>{
-            const loggedGoogleUser = result.user;
-            console.log(loggedGoogleUser)
-            toast.success('User Login Successfully!!')
-        })
-        .catch((error) => {
-            console.error(error.message);
-            toast.error(error.message);
-          });
+    setSubmitting(true);
+    try {
+      // AuthProvider handles updateProfile({ displayName, photoURL }) once cleanly
+      await createUser(email.trim(), password, displayName.trim(), photoUrl.trim());
+      toast.success("Account created! Welcome to Smart Toy Market.");
+      navigate("/", { replace: true });
+    } catch (error) {
+      toast.error(error?.message || "Could not create account.");
+    } finally {
+      setSubmitting(false);
     }
-    const toggleShowPassword = () => {
-        setShowPassword(!showPassword);
-    };
+  };
 
-    return (
-        <section className="max-w-7xl mx-auto px-4 py-12">
-            <ToastContainer />
-            {/* Component: Card with form */}
-            <form onSubmit={handleSingUp} className="max-w-[415px] mx-auto overflow-hidden bg-white rounded shadow-md text-slate-500 shadow-slate-200">
-                {/* Body*/}
-                <div className="p-6">
-                    <header className="mb-4 text-center">
-                        <h3 className="text-xl font-medium text-slate-700">Please Register</h3>
-                    </header>
-                    <div className="flex flex-col">
-                        {/* Input field */}
-                        <div className="relative my-6">
-                            <input
-                                id="displayName"
-                                type="text"
-                                name="displayName"
-                                placeholder="Your name"
-                                className="relative w-full h-10 px-4 text-sm placeholder-transparent transition-all border rounded outline-none peer border-slate-200 text-slate-500 autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-purple-500 focus:outline-none invalid:focus:border-pink-500 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                            />
-                            <label
-                                htmlFor="id-b03"
-                                className="absolute left-2 -top-2 z-[1] px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-purple-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
-                            >
-                                Your name
-                            </label>
-                            <small className="absolute flex justify-between w-full px-4 py-1 text-xs transition text-slate-400 peer-invalid:text-pink-500">
-                                <span>Type your name</span>
-                            </small>
-                        </div>
-                        <div className="relative my-6">
-                            <input
-                                id="email"
-                                type="email"
-                                name="email"
-                                placeholder="your name"
-                                className="relative w-full h-10 px-4 text-sm placeholder-transparent transition-all border rounded outline-none peer border-slate-200 text-slate-500 autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-purple-500 focus:outline-none invalid:focus:border-pink-500 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                            />
-                            <label
-                                htmlFor="id-b03"
-                                className="absolute left-2 -top-2 z-[1] px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-purple-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
-                            >
-                                Your email
-                            </label>
-                            <small className="absolute flex justify-between w-full px-4 py-1 text-xs transition text-slate-400 peer-invalid:text-pink-500">
-                                <span>Type your email address</span>
-                            </small>
-                        </div>
-                        {/* Input field */}
-                        <div className="relative my-6">
-                            <input
-                                id="password"
-                                type={showPassword ? "text" : "password"}
-                                name="password"
-                                placeholder="your password"
-                                className="relative w-full h-10 px-4 pr-12 text-sm placeholder-transparent transition-all border rounded outline-none peer border-slate-200 text-slate-500 autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-purple-500 focus:outline-none invalid:focus:border-pink-500 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                            />
-                            <label
-                                htmlFor="id-b13"
-                                className="absolute left-2 -top-2 z-[1] px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-purple-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
-                            >
-                                Your password
-                            </label>
-                            <svg
-                                onClick={toggleShowPassword}
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="absolute top-2.5 right-4 h-5 w-5 stroke-slate-400 cursor-pointer peer-disabled:cursor-not-allowed"
-                                fill={showPassword ? "none" : "currentColor"}
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
-                                />
-                            </svg>
-                            <small className="absolute flex justify-between w-full px-4 py-1 text-xs transition text-slate-400 peer-invalid:text-pink-500">
-                                <span>Type your password</span>
-                            </small>
-                        </div>
-                        <div className="relative my-6">
-                            <input
-                                id="photoUrl"
-                                type="text"
-                                name="photoUrl"
-                                placeholder="Your photo url"
-                                className="relative w-full h-10 px-4 text-sm placeholder-transparent transition-all border rounded outline-none peer border-slate-200 text-slate-500 autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-purple-500 focus:outline-none invalid:focus:border-pink-500 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                            />
-                            <label
-                                htmlFor="id-b03"
-                                className="absolute left-2 -top-2 z-[1] px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-purple-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
-                            >
-                                Your photo url
-                            </label>
-                            <small className="absolute flex justify-between w-full px-4 py-1 text-xs transition text-slate-400 peer-invalid:text-pink-500">
-                                <span>Type your photo url</span>
-                            </small>
-                        </div>
-                    </div>
-                </div>
-                {/* Action base sized basic button */}
-                <div className="flex justify-end p-6 -mt-5">
-                    <button
-                        type="submit"
-                        className="btn border-0 inline-flex items-center justify-center w-full h-10 gap-2 px-5 text-sm font-medium tracking-wide text-white transition duration-300 rounded focus-visible:outline-none whitespace-nowrap bg-[#ff6e13] disabled:cursor-not-allowed disabled:border"
-                    >
-                        <span>Register</span>
-                    </button>
-                </div>
-                <div className="-mt-1 text-center text-md transition text-slate-400 peer-invalid:text-pink-500">
-                    Already have an account?
-                    <Link className="ml-1 text-[#ff6e13] font-semibold" to="/login">
-                        Login
-                    </Link>
-                </div>
-                <div className="w-full px-6 flex items-center text-center mx-auto py-5">
-                    <hr className="flex-1 border-t border-slate-400" />
-                    <span className="my-0 mx-[10px] font-bold text-slate-400">or</span>
-                    <hr className="flex-1 border-t border-slate-400" />
-                </div>
-                <div onClick={handleWithGoogleSingUp} className="flex items-center justify-center gap-[6px] w-ful; mx-6 h-[50px] border border-slate-400 rounded-md cursor-pointer mb-6">
-                    <FcGoogle className="w-7 h-7 rounded-md"></FcGoogle>
-                    <span>Continue with Google</span>
-                </div>
+  const handleGoogleSignUp = async () => {
+    try {
+      await googleSignIn();
+      toast.success("Signed in with Google!");
+      navigate("/", { replace: true });
+    } catch (error) {
+      toast.error(error?.message || "Google sign-in failed.");
+    }
+  };
 
-            </form>
-        </section>
-    );
-};
+  return (
+    <section className="container-page flex min-h-[calc(100vh-140px)] items-center justify-center py-12">
+      <div className="card-surface grid w-full max-w-4xl overflow-hidden p-0 lg:grid-cols-12">
+        {/* Form Panel */}
+        <div className="p-7 sm:p-10 lg:col-span-7">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            Create your account
+          </h1>
+          <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+            Already have an account?{" "}
+            <Link
+              to="/login"
+              className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+            >
+              Sign in
+            </Link>
+          </p>
 
-export default Register;
+          <form onSubmit={handleSignUp} className="mt-6 space-y-4">
+            <div>
+              <label htmlFor="reg-name" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Full name *
+              </label>
+              <div className="relative">
+                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="reg-name"
+                  type="text"
+                  required
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  placeholder="Alex Rivera"
+                  className="input-modern pl-10"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="reg-email" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Email address *
+              </label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="reg-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="input-modern pl-10"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="reg-password" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Password *
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="reg-password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 6 characters"
+                  className="input-modern pl-10 pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+              {password && (
+                <div className="mt-2 flex items-center gap-2">
+                  <div className="grid flex-1 grid-cols-4 gap-1">
+                    {[1, 2, 3, 4].map((level) => (
+                      <span
+                        key={level}
+                        className={`h-1 rounded-full transition-colors ${
+                          level <= strength ? strengthColor : "bg-slate-200 dark:bg-slate-800"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-[11px] font-semibold text-slate-500">{strengthLabel}</span>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="reg-photo" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Avatar URL <span className="font-normal text-slate-400">(optional)</span>
+              </label>
+              <div className="flex items-center gap-3">
+                <div className="relative flex-1">
+                  <ImageIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    id="reg-photo"
+                    type="url"
+                    value={photoUrl}
+                    onChange={(e) => setPhotoUrl(e.target.value)}
+                    placeholder="https://example.com/avatar.jpg"
+                    className="input-modern pl-10"
+                  />
+                </div>
+                {photoUrl && (
+                  <img
+                    src={photoUrl}
+                    alt="Avatar preview"
+                    className="h-10 w-10 shrink-0 rounded-xl border border-slate-200 object-cover dark:border-slate-700"
+                  />
+                )}
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-gradient mt-2 h-11 w-full text-sm"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Creating account…
+                </>
+              ) : (
+                "Create Account"
+              )}
+            </button>
+          </form>
+
+          <div className="my-5 flex items-center gap-3">
+            <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">or</span>
+            <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+          </div>
+
+          <button type="button" onClick={handleGoogleSignUp} className="btn-subtle h-11 w-full">
+            <GoogleIcon />
+            Continue with Google
+          </button>
+        </div>
+
+        {/* Brand Side Panel */}
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-violet-600 via-indigo-700 to-slate-900 p-10 text-white lg:col-span-5 lg:flex">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+              Start Selling Today
+            </span>
+            <h2 className="mt-6 font-display text-3xl font-extrabold leading-tight">
+              Reach thousands of curious families
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-indigo-100">
+              Publish educational toys in seconds, track your inventory in one dashboard, and grow
+              your storefront effortlessly.
+            </p>
+          </div>
+          <p className="text-xs text-indigo-200">
+            Free account · Instant dashboard access · Dark mode ready
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

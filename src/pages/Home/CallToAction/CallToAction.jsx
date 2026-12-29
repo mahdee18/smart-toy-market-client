@@ -1,43 +1,48 @@
-import React from 'react';
-import { Fade } from 'react-awesome-reveal';
-import { AiOutlineMail, AiOutlineUserAdd } from 'react-icons/ai';
-import { MdOutlineHeadsetMic } from 'react-icons/md';
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Headset, Mail, UserPlus } from "lucide-react";
 
+const ACTIONS = [
+  {
+    to: "/alltoys",
+    icon: Mail,
+    title: "Explore Pricing",
+    desc: "Compare curated listings and find the ideal toy for your budget.",
+  },
+  {
+    to: "/blogs",
+    icon: Headset,
+    title: "Read Learning Guides",
+    desc: "Not sure what fits best? Explore tips from our toy advisors.",
+  },
+  {
+    to: "/register",
+    icon: UserPlus,
+    title: "Become a Seller",
+    desc: "Sign up free and list your first smart toys in just minutes.",
+  },
+];
 
-const CallToAction = () => {
-    return (
-        <div className='bg-indigo-500 my-5 p-6 md:p-14 grid md:grid-cols-3 space-y-5 items-center'>
-            <Fade direction='left' triggerOnce>
-                <div className='text-white md:space-y-3 border md:border-none p-4 hover:text-black'>
-                    <AiOutlineMail className='text-5xl'></AiOutlineMail>
-                    <Link>
-                        <h1 className='text-2xl md:text-4xl font-semibold'>Get Quote</h1>
-                    </Link>
-                    <p>Find the price of your ideal Toys</p>
-                </div>
-            </Fade>
-            <Fade direction='up' triggerOnce>
-                <div className='text-white space-y-3 border md:border-none p-4 hover:text-black'>
-                    <MdOutlineHeadsetMic className='text-5xl'></MdOutlineHeadsetMic>
-                    <Link>
-                        <h1 className='text-2xl md:text-4xl font-semibold'>Ask a question</h1>
-                    </Link>
-                    <p>Not sure what you need? Ask our Advisors</p>
-                </div>
-            </Fade>
-
-            <Fade direction='right' triggerOnce>
-            <div className='text-white space-y-3 border md:border-none p-4 hover:text-black'>
-                <AiOutlineUserAdd className='text-5xl'></AiOutlineUserAdd>
-                <Link>
-                    <h1 className='text-2xl md:text-4xl font-semibold'>Join today</h1>
-                </Link>
-                <p>ing Up Now for a Free 30 Day Tria</p>
+export default function CallToAction() {
+  return (
+    <section className="container-page">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {ACTIONS.map(({ to, icon: Icon, title, desc }) => (
+          <Link
+            key={title}
+            to={to}
+            className="group relative overflow-hidden rounded-2xl border border-indigo-500/20 bg-gradient-to-br from-indigo-600 to-violet-700 p-7 text-white shadow-lg shadow-indigo-500/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/25"
+          >
+            <div className="mb-5 flex items-center justify-between">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
+                <Icon className="h-6 w-6" />
+              </div>
+              <ArrowUpRight className="h-5 w-5 text-indigo-200 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
             </div>
-            </Fade>
-        </div>
-    );
-};
-
-export default CallToAction;
+            <h3 className="font-display text-xl font-bold">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-indigo-100">{desc}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
