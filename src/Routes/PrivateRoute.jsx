@@ -1,17 +1,25 @@
-import React, { useContext } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { AuthContext } from '../Providers/AuthProvider';
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "../Providers/AuthProvider";
 
-const PrivateRoute = ({children}) => {
-    const location = useLocation()
-    const {user,loading} = useContext(AuthContext)
-    if(loading){
-        return <progress className="progress progress-info w-56" value="1000" max="100"></progress>
-    }
-    if(user){
-        return children;
-    }
-    return <Navigate replace state={{from:location}} to='/login'></Navigate>
-};
+export default function PrivateRoute({ children }) {
+  const location = useLocation();
+  const { user, loading } = useAuth();
 
-export default PrivateRoute;
+  if (loading) {
+    return (
+      <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-20">
+        <div className="relative mb-5 h-12 w-12">
+          <div className="absolute inset-0 rounded-full border-2 border-indigo-200 dark:border-indigo-900" />
+          <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-indigo-600 dark:border-t-indigo-400" />
+        </div>
+        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+          Verifying your session…
+        </p>
+      </div>
+    );
+  }
+
+  if (user) return children;
+
+  return <Navigate to="/login" state={{ from: location }} replace />;
+}

@@ -1,48 +1,177 @@
-import React from 'react';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Github, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { toast } from "sonner";
 
-const Footer = () => {
-    return (
-        <div>
-            <footer className="footer mt-12 p-10 bg-base-200 text-base-content">
-                <div>
-                    <img src="https://cdn11.bigcommerce.com/s-sl6fnsa/product_images/uploaded_images/stm-logo.png" className='w-2/5 h-24' alt="" />
-                    <p className='text-2xl font-bold'>Smart Toy Market</p>
-                    <p className='text-lg'>Address: 123 Main Street, Astoria Springs, NY, USA</p>
-                </div>
-                <div>
-                    <span className="footer-title">Contact</span>
-                    <a className="link link-hover">Phone: +1 (555) 123-4567</a>
-                    <a className="link link-hover">Email: info@smarttoymarket.com</a>
-                    <a className="link link-hover">Fax: +1 (555) 987-6543</a>
+const LOGO_URL =
+  "https://cdn11.bigcommerce.com/s-sl6fnsa/product_images/uploaded_images/stm-logo.png";
 
-                </div>
-                <div>
-                    <span className="footer-title">Company</span>
-                    <a className="link link-hover">About us</a>
-                    <a className="link link-hover">Contact</a>
-                    <a className="link link-hover">Jobs</a>
-                    <a className="link link-hover">Press kit</a>
-                </div>
-                <div>
-                    <span className="footer-title">Legal</span>
-                    <a className="link link-hover">Terms of use</a>
-                    <a className="link link-hover">Privacy policy</a>
-                    <a className="link link-hover">Cookie policy</a>
-                </div>
-            </footer>
-            <footer className="footer items-center p-4 text-neutral-content bg-[#ff6e13]">
-                <div className="items-center grid-flow-col">
-                    <p>Copyright © 2023 - All right reserved</p>
-                </div>
-                <div className="grid-flow-col gap-4 md:place-self-center md:justify-self-end">
-                    <a><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className="fill-current"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
-                    </a>
-                    <a><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className="fill-current"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path></svg></a>
-                    <a><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className="fill-current"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path></svg></a>
-                </div>
-            </footer>
+const MARKETPLACE_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/alltoys", label: "Explore All Toys" },
+  { to: "/blogs", label: "Learning Blog" },
+  { to: "/addAtoy", label: "Sell a Toy" },
+];
+
+const ACCOUNT_LINKS = [
+  { to: "/myToys", label: "My Listings" },
+  { to: "/login", label: "Sign In" },
+  { to: "/register", label: "Create Account" },
+];
+
+const SOCIAL_LINKS = [
+  { href: "https://twitter.com", label: "Twitter", icon: Twitter },
+  { href: "https://github.com", label: "GitHub", icon: Github },
+  { href: "https://linkedin.com", label: "LinkedIn", icon: Linkedin },
+];
+
+export default function Footer() {
+  const [email, setEmail] = useState("");
+  const currentYear = new Date().getFullYear();
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes("@")) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+    toast.success("Thanks for subscribing to Smart Toy Market updates!");
+    setEmail("");
+  };
+
+  return (
+    <footer className="mt-20 border-t border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-slate-950">
+      <div className="container-page py-14">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <Link to="/" className="mb-4 inline-flex items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 p-1 ring-1 ring-slate-200 dark:bg-indigo-500/10 dark:ring-slate-800">
+                <img src={LOGO_URL} alt="Smart Toy Market" className="h-full w-full object-contain" />
+              </div>
+              <span className="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Smart<span className="text-indigo-600 dark:text-indigo-400">Toy</span> Market
+              </span>
+            </Link>
+
+            <p className="mb-5 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+              A curated full-stack marketplace connecting curious minds with STEM kits,
+              educational games, and timeless collectible toys.
+            </p>
+
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <p className="flex items-center gap-2.5">
+                <MapPin className="h-4 w-4 shrink-0 text-indigo-500" />
+                123 Main Street, Astoria Springs, NY, USA
+              </p>
+              <a
+                href="tel:+15551234567"
+                className="flex items-center gap-2.5 transition hover:text-indigo-600 dark:hover:text-indigo-400"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-indigo-500" />
+                +1 (555) 123-4567
+              </a>
+              <a
+                href="mailto:info@smarttoymarket.com"
+                className="flex items-center gap-2.5 transition hover:text-indigo-600 dark:hover:text-indigo-400"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-indigo-500" />
+                info@smarttoymarket.com
+              </a>
+            </div>
+          </div>
+
+          {/* Marketplace Links */}
+          <div className="lg:col-span-2">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">
+              Marketplace
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {MARKETPLACE_LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    className="text-slate-500 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Account Links */}
+          <div className="lg:col-span-2">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">
+              Seller Hub
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {ACCOUNT_LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    className="text-slate-500 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Newsletter Column */}
+          <div className="lg:col-span-4">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">
+              Stay in the loop
+            </h3>
+            <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
+              Get curated STEM releases, learning guides, and exclusive drops delivered monthly.
+            </p>
+            <form onSubmit={handleSubscribe} className="flex gap-2">
+              <label htmlFor="footer-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="footer-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="input-modern flex-1"
+              />
+              <button
+                type="submit"
+                aria-label="Subscribe to newsletter"
+                className="btn-gradient shrink-0 px-4"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+          </div>
         </div>
-    );
-};
 
-export default Footer;
+        {/* Bottom Bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 pt-8 dark:border-slate-800/80 sm:flex-row">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            © {currentYear} Smart Toy Market. All rights reserved.
+          </p>
+
+          <div className="flex items-center gap-2">
+            {SOCIAL_LINKS.map(({ href, label, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 text-slate-500 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-600 dark:border-slate-800 dark:text-slate-400 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/10 dark:hover:text-indigo-400"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,38 +1,50 @@
-import React from 'react';
-import useTitle from '../../Hook/useTitle';
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowLeft, Compass, Home } from "lucide-react";
+import useTitle from "../../Hook/useTitle";
 
-const NotFoundPage = () => {
-    useTitle('Error! Page not found!!')
-    return (
-        <div>
-            <div className="min-h-screen flex flex-col items-center justify-center bg-gray-600 text-white font-sans">
-                <h1 className="text-6xl md:text-8xl font-bold text-transparent bg-gradient-to-r from-yellow-300 via-yellow-400 to-red-500 bg-clip-text leading-none tracking-wide animate-pulse">
-                    404
-                    <span className="text-gray-400 text-3xl absolute top-0 left-0 transform translate-x-1/3 -translate-y-3/4 animate-pulse">
-                        NOT FOUND
-                    </span>
-                </h1>
-                <div className="relative w-80 h-80">
-                    <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-yellow-300 via-yellow-400 to-red-500 rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-pulse"></div>
-                    <div className="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center animate-bounce">
-                        <div className="text-5xl font-extrabold -mt-8 animate-pulse">
-                            Oops!
-                        </div>
-                        <div className="text-2xl font-extrabold animate-pulse">
-                            Page not found
-                        </div>
-                        <a
-                            href="/"
-                            className="btn border-0 bg-purple-700 text-white font-bold py-2 px-4 rounded-md mt-8 animate-pulse"
-                        >
-                            Go back home
-                        </a>
-                        <img src="https://media.istockphoto.com/id/1222806141/photo/computer-error.jpg?b=1&s=170667a&w=0&k=20&c=2LBPYkEmvRiBa0EAPX_ghqncT5Xcv7xvgrlCx4Wf9-M=" alt="404 Error" className="mt-8 w-80 rounded-md" />
-                    </div>
-                </div>
-            </div>
+export default function NotFoundPage() {
+  useTitle("404 — Page Not Found | Smart Toy Market");
+
+  return (
+    <section className="container-page flex min-h-[75vh] items-center justify-center py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="mx-auto max-w-lg text-center"
+      >
+        <p className="font-display bg-gradient-to-br from-indigo-600 via-violet-500 to-fuchsia-500 bg-clip-text text-[7rem] font-extrabold leading-none tracking-tight text-transparent sm:text-[9rem]">
+          404
+        </p>
+
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          Looks like this toy wandered off
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400 sm:text-base">
+          The page you’re looking for doesn’t exist or may have been moved. Let’s get you back
+          to exploring.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link to="/" className="btn-gradient">
+            <Home className="h-4 w-4" />
+            Back to Home
+          </Link>
+          <Link to="/alltoys" className="btn-subtle">
+            <Compass className="h-4 w-4" />
+            Browse Toys
+          </Link>
+          <button
+            type="button"
+            onClick={() => window.history.back()}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Go back
+          </button>
         </div>
-    );
-};
-
-export default NotFoundPage;
+      </motion.div>
+    </section>
+  );
+}

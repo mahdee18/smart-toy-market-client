@@ -1,13 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="https://cdn11.bigcommerce.com/s-sl6fnsa/product_images/uploaded_images/stm-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Smart Toy Market</title>
+
+    <!-- Primary Meta & SEO -->
+    <title>Smart Toy Market — Curated STEM, Educational & Collectible Toys</title>
+    <meta
+      name="description"
+      content="Discover curated STEM kits, educational games, and collectible toys on Smart Toy Market. Fast search, verified sellers, and seamless marketplace experience."
+    />
+    <meta name="author" content="Smart Toy Market" />
+    <meta name="color-scheme" content="light dark" />
+    <meta id="theme-color-meta" name="theme-color" content="#f8fafc" />
+
+    <!-- Open Graph / Social Preview (great for resume & LinkedIn shares) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Smart Toy Market — Curated Educational & Smart Toys" />
+    <meta
+      property="og:description"
+      content="A modern full-stack marketplace for discovering, listing, and managing smart educational toys."
+    />
+    <meta
+      property="og:image"
+      content="https://cdn11.bigcommerce.com/s-sl6fnsa/product_images/uploaded_images/stm-logo.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Smart Toy Market" />
+    <meta
+      name="twitter:description"
+      content="A modern full-stack marketplace for discovering, listing, and managing smart educational toys."
+    />
+
+    <!-- Favicon (fixed MIME type: PNG, not SVG) -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://cdn11.bigcommerce.com/s-sl6fnsa/product_images/uploaded_images/stm-logo.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://cdn11.bigcommerce.com/s-sl6fnsa/product_images/uploaded_images/stm-logo.png"
+    />
+
+    <!-- Preconnect to API & Fonts to improve LCP / TTFB -->
+    <link rel="preconnect" href="https://smart-toy-market-server.vercel.app" crossorigin />
+    <link rel="dns-prefetch" href="https://smart-toy-market-server.vercel.app" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-FOUC Theme Initializer (runs before first paint) -->
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = saved === "dark" || (!saved && prefersDark);
+          const root = document.documentElement;
+
+          root.classList.toggle("dark", isDark);
+          root.setAttribute("data-theme", isDark ? "dark" : "light");
+
+          const meta = document.getElementById("theme-color-meta");
+          if (meta) meta.setAttribute("content", isDark ? "#020617" : "#f8fafc");
+        } catch {
+          // Safely ignore storage errors in restricted browsing contexts
+        }
+      })();
+    </script>
   </head>
-  <body>
+
+  <body
+    class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-indigo-400/30 dark:selection:text-indigo-100"
+  >
     <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;text-align:center;font-family:sans-serif">
+        Smart Toy Market requires JavaScript enabled to run.
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

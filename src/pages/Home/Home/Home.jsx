@@ -1,31 +1,28 @@
-import React from 'react';
-import GallerySection from '../GallerySection/GallerySection';
-import Category from '../Category/Category';
-import Banner from '../Banner/Banner';
-import useTitle from '../../../Hook/useTitle';
-import Testimonials from '../Testimonials/Testimonials';
-import NewsletterSubscription from '../../Discount/Discount';
-import CallToAction from '../CallToAction/CallToAction';
-import ParralaxBanner from '../ParralaxBanner/ParralaxBanner';
-import Facilities from '../Facilities/Facilities';
-import NewsLetter from '../NewsLetter/NewsLetter';
-import { Carousel2 } from '../Slider/Carousel2';
+import useTitle from "../../../Hook/useTitle";
+import { Carousel2 } from "../Slider/Carousel2";
+import Facilities from "../Facilities/Facilities";
+import Category from "../Category/Category";
+import GallerySection from "../GallerySection/GallerySection";
+import Discount from "../../Discount/Discount";
+import ParralaxBanner from "../ParralaxBanner/ParralaxBanner";
+import Testimonials from "../Testimonials/Testimonials";
+import CallToAction from "../CallToAction/CallToAction";
+import NewsLetter from "../NewsLetter/NewsLetter";
 
-const Home = () => {
-    useTitle('Home')
-    return (
-        <div>
-            <Carousel2></Carousel2>
-            <GallerySection></GallerySection>
-            <Facilities></Facilities>
-            <Category></Category>
-            <ParralaxBanner></ParralaxBanner>
-            <Testimonials></Testimonials>
-            <NewsletterSubscription></NewsletterSubscription>
-            <CallToAction></CallToAction>
-            <NewsLetter></NewsLetter>
-        </div>
-    );
-};
+export default function Home() {
+  useTitle("Smart Toy Market — Curated STEM & Educational Toys");
 
-export default Home;
+  return (
+    <div className="space-y-20 pb-8 sm:space-y-24">
+      <Carousel2 />
+      <Facilities />
+      <Category />
+      <GallerySection />
+      <Discount />
+      <ParralaxBanner />
+      <Testimonials />
+      <CallToAction />
+      <NewsLetter />
+    </div>
+  );
+}

@@ -1,68 +1,103 @@
-import React, { createContext, useEffect, useState } from 'react';
-import { GoogleAuthProvider, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from 'firebase/auth';
-import app from '../firebase/firebase.config';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  getAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  updateProfile,
+} from "firebase/auth";
+import app from "../firebase/firebase.config";
 
 export const AuthContext = createContext(null);
 
 const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider()
-const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null)
-    const [loading, setLoading] = useState(true)
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
 
+export default function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    const createUser = (email, password, displayName, photoUrl) => {
-        setLoading(true)
-        return createUserWithEmailAndPassword(auth, email, password).then(
-            (userCredential) => {
-                // Set display name and photo URL
-                return updateProfile(userCredential.user, {
-                    displayName,
-                    photoUrl,
-                }).then(() => {
-                    return userCredential;
-                });
-            }
-        );
+  const createUser = useCallback(async (email, password, displayName, photoURL) => {
+    setLoading(true);
+    try {
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      if (displayName || photoURL) {
+        await updateProfile(credential.user, {
+          displayName: displayName || undefined,
+          photoURL: photoURL || undefined, // Fixed: capital URL required by Firebase
+        });
+        // Refresh local user snapshot so navbar shows name/avatar immediately
+        setUser({ ...auth.currentUser });
+      }
+      return credential;
+    } finally {
+      setLoading(false);
     }
-    // sing in user
-    const singIn = (email, password) => {
-        setLoading(true);
-        return signInWithEmailAndPassword(auth, email, password);
-    };
+  }, []);
 
-    const googleSignIn = () => {
-        setLoading(true)
-        return signInWithPopup(auth, googleProvider)
+  const signIn = useCallback(async (email, password) => {
+    setLoading(true);
+    try {
+      return await signInWithEmailAndPassword(auth, email, password);
+    } finally {
+      setLoading(false);
     }
-    const logOut = () => {
-        return signOut(auth)
+  }, []);
+
+  const googleSignIn = useCallback(async () => {
+    setLoading(true);
+    try {
+      return await signInWithPopup(auth, googleProvider);
+    } finally {
+      setLoading(false);
     }
+  }, []);
 
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, loggedUser => {
-            console.log("logged User", loggedUser)
-            setLoading(false)
-            setUser(loggedUser)
-        })
-        return () => {
-            return unsubscribe()
-        }
-    }, []);
-    const authInfo = {
-        user,
-        loading,
-        createUser,
-        singIn,
-        googleSignIn,
-        logOut,
-    };
+  const logOut = useCallback(async () => {
+    setLoading(true);
+    try {
+      return await signOut(auth);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-    return (
-        <AuthContext.Provider value={authInfo}>
-            {children}
-        </AuthContext.Provider>
-    );
-};
+  const getIdToken = useCallback(async () => {
+    if (!auth.currentUser) return null;
+    return auth.currentUser.getIdToken();
+  }, []);
 
-export default AuthProvider;
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (loggedUser) => {
+      setUser(loggedUser);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const authInfo = useMemo(
+    () => ({
+      user,
+      loading,
+      createUser,
+      signIn,
+      singIn: signIn, // Backward-compatible alias until Step 5 updates Login.jsx
+      googleSignIn,
+      logOut,
+      getIdToken,
+    }),
+    [user, loading, createUser, signIn, googleSignIn, logOut, getIdToken]
+  );
+
+  return <AuthContext.Provider value={authInfo}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth must be used inside <AuthProvider>");
+  return ctx;
+}
