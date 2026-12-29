@@ -60,7 +60,7 @@ export const CarouselMain = () => {
       onMouseLeave={() => setPaused(false)}
     >
       {/* Main Featured Frame */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-900 shadow-2xl shadow-indigo-500/10 dark:border-slate-800 dark:shadow-black/50 sm:aspect-[16/10] lg:aspect-[5/4]">
+      <div className="relative aspect-[4/3] w-full max-h-[470px] overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-900 shadow-2xl shadow-indigo-500/10 dark:border-slate-800 dark:shadow-black/50 sm:aspect-[16/10] lg:aspect-[16/11]">
         <AnimatePresence mode="wait">
           <motion.img
             key={active.img}
@@ -106,32 +106,37 @@ export const CarouselMain = () => {
         </div>
       </div>
 
-      {/* Floating Trust Chip */}
-      <div className="absolute -bottom-5 left-4 hidden items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/95 sm:flex">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
-          <Star className="h-5 w-5 fill-current" />
+      {/* Bottom Controls Row: Trust Badge + Dots (zero overlap, zero clipping) */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="inline-flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-2.5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
+            <Star className="h-4 w-4 fill-current" />
+          </div>
+          <div className="leading-tight">
+            <p className="text-xs font-bold text-slate-900 dark:text-white sm:text-sm">
+              4.9 / 5.0 Rated
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Trusted by 2,400+ parents
+            </p>
+          </div>
         </div>
-        <div>
-          <p className="text-sm font-bold text-slate-900 dark:text-white">4.9 / 5.0 Rated</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Trusted by 2,400+ parents</p>
-        </div>
-      </div>
 
-      {/* Indicator Dots */}
-      <div className="mt-5 flex items-center justify-center gap-2 sm:justify-end">
-        {SLIDES.map((slide, idx) => (
-          <button
-            key={slide.img}
-            type="button"
-            onClick={() => setIndex(idx)}
-            aria-label={`Go to slide ${idx + 1}`}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              idx === index
-                ? "w-7 bg-indigo-600 dark:bg-indigo-400"
-                : "w-2 bg-slate-300 hover:bg-slate-400 dark:bg-slate-700 dark:hover:bg-slate-600"
-            }`}
-          />
-        ))}
+        <div className="flex items-center gap-2">
+          {SLIDES.map((slide, idx) => (
+            <button
+              key={slide.img}
+              type="button"
+              onClick={() => setIndex(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                idx === index
+                  ? "w-7 bg-indigo-600 dark:bg-indigo-400"
+                  : "w-2 bg-slate-300 hover:bg-slate-400 dark:bg-slate-700 dark:hover:bg-slate-600"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -139,9 +144,9 @@ export const CarouselMain = () => {
 
 export const Carousel2 = () => {
   return (
-    <section className="relative overflow-hidden pt-8 sm:pt-12 lg:pt-16">
+    <section className="relative py-8 sm:py-12 lg:py-14">
       <div className="container-page">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Left Copy Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -166,7 +171,7 @@ export const Carousel2 = () => {
               discovery—carefully vetted by educators and loved by young builders.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link to="/alltoys" className="btn-gradient px-6 py-3 text-base">
                 Explore Marketplace
                 <ArrowRight className="h-4 w-4" />
@@ -177,7 +182,7 @@ export const Carousel2 = () => {
             </div>
 
             {/* Crisp Stats Row */}
-            <div className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-slate-200/80 pt-6 dark:border-slate-800">
+            <div className="mt-8 grid max-w-md grid-cols-3 gap-6 border-t border-slate-200/80 pt-6 dark:border-slate-800">
               {[
                 { value: "1,200+", label: "Smart Toys" },
                 { value: "100%", label: "Kid-Safe" },

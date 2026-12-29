@@ -23,6 +23,7 @@ const PUBLIC_LINKS = [
   { to: "/", label: "Home" },
   { to: "/alltoys", label: "All Toys" },
   { to: "/blogs", label: "Blogs" },
+  { to: "/contact", label: "Contact" },
 ];
 
 const SELLER_LINKS = [

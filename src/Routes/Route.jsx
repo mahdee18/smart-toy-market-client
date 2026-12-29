@@ -19,6 +19,7 @@ const MyToys = lazy(() => import("../pages/myToys/myToys"));
 const AddAtoys = lazy(() => import("../pages/AddAtoys/AddAtoys"));
 const UpdateToy = lazy(() => import("../pages/UpdateToy/UpdateToy"));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage/NotFoundPage"));
+const Contact = lazy(() => import("../pages/Contact/Contact"));
 
 const withSuspense = (Component) => (
   <Suspense fallback={<RouteFallback />}>
@@ -66,6 +67,7 @@ const router = createBrowserRouter([
           { path: "blogs", element: withSuspense(Blog) },
           { path: "login", element: withSuspense(Login) },
           { path: "register", element: withSuspense(Register) },
+          { path: "contact", element: withSuspense(Contact) },
           {
             path: "alltoys",
             element: withSuspense(AllToys),
