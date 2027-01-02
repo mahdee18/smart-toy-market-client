@@ -1,17 +1,16 @@
 import { useMemo, useState } from "react";
-import { useLoaderData } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ChevronDown, PackageOpen } from "lucide-react";
+import { AlertCircle, ChevronDown, PackageOpen, RotateCcw } from "lucide-react";
 import { useToys } from "../../../hooks/useToys";
 import Card9 from "./Card9";
 
 export default function Category() {
-  const loaderToys = useLoaderData();
-  const { data: queryToys, isLoading } = useToys();
-  const toys = useMemo(() => {
-    const list = queryToys ?? loaderToys ?? [];
-    return Array.isArray(list) ? list : [];
-  }, [queryToys, loaderToys]);
+  const { data: queryToys, isLoading, isError, refetch, isFetching } = useToys();
+
+  const toys = useMemo(
+    () => (Array.isArray(queryToys) ? queryToys : []),
+    [queryToys]
+  );
 
   const [activeCategory, setActiveCategory] = useState("All");
   const [displayedCount, setDisplayedCount] = useState(6);
@@ -76,7 +75,7 @@ export default function Category() {
         })}
       </div>
 
-      {/* Loading Skeletons */}
+      {/* Content States */}
       {isLoading && toys.length === 0 ? (
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
@@ -89,6 +88,28 @@ export default function Category() {
               </div>
             </div>
           ))}
+        </div>
+      ) : isError && toys.length === 0 ? (
+        <div className="card-surface mt-10 flex flex-col items-center justify-center px-6 py-16 text-center">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400">
+            <AlertCircle className="h-6 w-6" />
+          </div>
+          <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+            Connection timed out
+          </h3>
+          <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
+            Our server took too long to wake up or your network connection dropped. Click retry to
+            reconnect.
+          </p>
+          <button
+            type="button"
+            onClick={() => refetch()}
+            disabled={isFetching}
+            className="btn-gradient mt-5"
+          >
+            <RotateCcw className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
+            {isFetching ? "Retrying…" : "Retry Loading Toys"}
+          </button>
         </div>
       ) : visibleToys.length === 0 ? (
         <div className="card-surface mt-10 flex flex-col items-center justify-center py-16 text-center">
@@ -111,7 +132,6 @@ export default function Category() {
         </motion.div>
       )}
 
-      {/* Accurate Remaining Count Button */}
       {remaining > 0 && (
         <div className="mt-10 text-center">
           <button

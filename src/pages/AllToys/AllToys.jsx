@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLoaderData, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
+  AlertCircle,
   ArrowRight,
   ArrowUpDown,
   ImageOff,
@@ -12,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
-import useTitle from "../../hooks/useTitle";
+import useTitle from "../../Hook/useTitle";
 import { usePrefetchToy, useToys } from "../../hooks/useToys";
 import { useAuth } from "../../Providers/AuthProvider";
 import StarRating from "../../components/ui/StarRating";
@@ -98,23 +99,20 @@ function ToyTableRow({ toy, onGuestClick, onHover }) {
 export default function AllToys() {
   useTitle("All Toys — Smart Toy Market");
 
-  const loaderToys = useLoaderData();
-  const { data: queryToys, isLoading } = useToys();
+  const { data: queryToys, isLoading, isError, refetch, isFetching } = useToys();
   const { user } = useAuth();
   const prefetchToy = usePrefetchToy();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Shareable URL-synced filter state
   const initialQuery = searchParams.get("q") || "";
   const activeCategory = searchParams.get("cat") || "All";
   const sortBy = searchParams.get("sort") || "featured";
-  const limitParam = parseInt(searchParams.get("limit") || "12", 10); // Fixed: radix 10!
+  const limitParam = parseInt(searchParams.get("limit") || "12", 10);
   const limit = Number.isFinite(limitParam) && limitParam > 0 ? limitParam : 12;
 
   const [searchInput, setSearchInput] = useState(initialQuery);
   const [viewMode, setViewMode] = useState("grid");
 
-  // Debounce typing into URL params (smooth typing, zero jank)
   useEffect(() => {
     const timer = setTimeout(() => {
       const next = new URLSearchParams(searchParams);
@@ -140,10 +138,10 @@ export default function AllToys() {
     setSearchParams({}, { replace: true });
   };
 
-  const allToys = useMemo(() => {
-    const list = queryToys ?? loaderToys ?? [];
-    return Array.isArray(list) ? list : [];
-  }, [queryToys, loaderToys]);
+  const allToys = useMemo(
+    () => (Array.isArray(queryToys) ? queryToys : []),
+    [queryToys]
+  );
 
   const categories = useMemo(() => {
     const set = new Set(allToys.map((t) => t.category).filter(Boolean));
@@ -228,7 +226,6 @@ export default function AllToys() {
       {/* Filter Toolbar */}
       <div className="card-surface mb-8 p-4">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          {/* Search Input */}
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -251,7 +248,6 @@ export default function AllToys() {
             )}
           </div>
 
-          {/* Category Select */}
           <div className="md:col-span-3">
             <select
               aria-label="Filter by category"
@@ -267,7 +263,6 @@ export default function AllToys() {
             </select>
           </div>
 
-          {/* Sort Select */}
           <div className="relative md:col-span-2">
             <ArrowUpDown className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <select
@@ -284,7 +279,6 @@ export default function AllToys() {
             </select>
           </div>
 
-          {/* Per Page Select */}
           <div className="md:col-span-2">
             <select
               aria-label="Items to display"
@@ -328,6 +322,28 @@ export default function AllToys() {
               </div>
             </div>
           ))}
+        </div>
+      ) : isError && allToys.length === 0 ? (
+        <div className="card-surface flex flex-col items-center justify-center px-6 py-20 text-center">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400">
+            <AlertCircle className="h-7 w-7" />
+          </div>
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+            Unable to reach the catalog server
+          </h2>
+          <p className="mt-1.5 max-w-md text-sm text-slate-500 dark:text-slate-400">
+            The request timed out or your network connection was interrupted. Try reloading the
+            catalog below.
+          </p>
+          <button
+            type="button"
+            onClick={() => refetch()}
+            disabled={isFetching}
+            className="btn-gradient mt-6"
+          >
+            <RotateCcw className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
+            {isFetching ? "Retrying…" : "Retry Connection"}
+          </button>
         </div>
       ) : displayedToys.length === 0 ? (
         <div className="card-surface flex flex-col items-center justify-center px-6 py-20 text-center">
@@ -381,7 +397,6 @@ export default function AllToys() {
         </div>
       )}
 
-      {/* Quick Load More */}
       {filteredToys.length > displayedToys.length && (
         <div className="mt-10 text-center">
           <button
